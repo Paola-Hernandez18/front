@@ -1,0 +1,137 @@
+/* Administrador Page Styles */
+.administrador-container {
+  min-height: 100vh;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+}
+
+.administrador-modal-close {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  color: #333;
+  cursor: pointer;
+  z-index: 1050;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.administrador-modal-close:hover {
+  color: #000;
+  transform: scale(1.1);
+}
+
+.btn-cerrar-sesion {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: white;
+  border: 2px solid #d32f2f;
+  color: #d32f2f;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  z-index: 100;
+}
+
+.btn-cerrar-sesion:hover {
+  background: #d32f2f;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3);
+}
+
+.logout-icon {
+  font-size: 1.2rem;
+}
+
+.administrador-content-wrapper {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.administrador-titulo {
+  text-align: center;
+  color: #333;
+  font-weight: 700;
+  font-size: 3rem;
+  margin-bottom: 50px;
+}
+
+.administrador-botones {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.btn-nav-administrador {
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 20px;
+  padding: 50px 40px;
+  width: 350px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-nav-administrador:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border-color: #28a745;
+}
+
+.btn-icon-administrador {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.btn-nav-title-administrador {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 10px 0;
+}
+
+.btn-nav-description-administrador {
+  font-size: 1rem;
+  color: #666;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .administrador-titulo {
+    font-size: 2rem;
+  }
+
+  .btn-nav-administrador {
+    width: 100%;
+    padding: 40px 30px;
+  }
+
+  .btn-cerrar-sesion {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+  }
+}

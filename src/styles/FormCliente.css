@@ -1,0 +1,113 @@
+/* FormCliente Styles */
+.form-cliente-container {
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.form-cliente-card {
+  width: 900px;
+  max-width: 95%;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.form-cliente-header {
+  
+  color: black;
+  padding: 40px 30px;
+  text-align: center;
+}
+
+.form-cliente-header h3 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.8rem;
+}
+
+.form-cliente-header p {
+  margin: 10px 0 0 0;
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
+
+.form-cliente-body {
+  padding: 40px 50px 50px 50px;
+}
+
+.form-row-two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-full-width {
+  grid-column: 1 / -1;
+}
+
+.form-cliente-body .form-label {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.form-cliente-body .form-control,
+.form-cliente-body .form-select {
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 12px 15px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-cliente-body .form-control:focus,
+.form-cliente-body .form-select:focus {
+  border-color: #2a5298;
+  box-shadow: 0 0 0 0.2rem rgba(42, 82, 152, 0.25);
+  outline: none;
+}
+
+.form-cliente-body textarea.form-control {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.btn-submit-cliente {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(42, 82, 152, 0.4);
+  width: 100%;
+}
+
+.btn-submit-cliente:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(42, 82, 152, 0.6);
+  background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+}
+
+.btn-submit-cliente:active {
+  transform: translateY(0);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
