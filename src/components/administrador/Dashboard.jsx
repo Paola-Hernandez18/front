@@ -71,24 +71,24 @@ const Dashboard = () => {
     }
   }
 
-  // Preparar datos para gráficas
+  // Preparar datos para gráficas - Colores corporativos neutros
   const datosEstado = [
-    { nombre: 'Pendientes', valor: estadisticas.porEstado.pendiente, color: '#f093fb' },
-    { nombre: 'En Espera', valor: estadisticas.porEstado.en_espera, color: '#4facfe' },
-    { nombre: 'En Proceso', valor: estadisticas.porEstado.en_proceso, color: '#43e97b' },
-    { nombre: 'Finalizadas', valor: estadisticas.porEstado.finalizada, color: '#fa709a' }
+    { nombre: 'Pendientes', valor: estadisticas.porEstado.pendiente, color: '#95a5a6' },
+    { nombre: 'En Espera', valor: estadisticas.porEstado.en_espera, color: '#5dade2' },
+    { nombre: 'En Proceso', valor: estadisticas.porEstado.en_proceso, color: '#1abc9c' },
+    { nombre: 'Finalizadas', valor: estadisticas.porEstado.finalizada, color: '#27ae60' }
   ]
 
   const datosPrioridad = [
-    { nombre: 'Baja', valor: estadisticas.porPrioridad.baja, color: '#fee140' },
-    { nombre: 'Media', valor: estadisticas.porPrioridad.media, color: '#4facfe' },
-    { nombre: 'Alta', valor: estadisticas.porPrioridad.alta, color: '#f5576c' },
-    { nombre: 'Crítica', valor: estadisticas.porPrioridad.critica, color: '#ff0844' }
+    { nombre: 'Baja', valor: estadisticas.porPrioridad.baja, color: '#7f8c8d' },
+    { nombre: 'Media', valor: estadisticas.porPrioridad.media, color: '#3498db' },
+    { nombre: 'Alta', valor: estadisticas.porPrioridad.alta, color: '#e67e22' },
+    { nombre: 'Crítica', valor: estadisticas.porPrioridad.critica, color: '#e74c3c' }
   ]
 
   const datosAsignacion = [
-    { nombre: 'Asignadas', valor: estadisticas.asignadas, color: '#43e97b' },
-    { nombre: 'Sin Asignar', valor: estadisticas.sinAsignar, color: '#a8edea' }
+    { nombre: 'Asignadas', valor: estadisticas.asignadas, color: '#16a085' },
+    { nombre: 'Sin Asignar', valor: estadisticas.sinAsignar, color: '#bdc3c7' }
   ]
 
   const obtenerDatosGrafica = () => {
@@ -169,8 +169,8 @@ const Dashboard = () => {
   return (
     <div className="dashboard-container">
       <div className="dashboard-header">
-        <h2>Dashboard del Proyecto</h2>
-        <p>Métricas y estado general de tickets</p>
+        <h2>Dashboard Ejecutivo</h2>
+        <p>Sistema de Gestión de Tickets - Análisis y Métricas</p>
       </div>
 
       {/* Total de solicitudes */}
