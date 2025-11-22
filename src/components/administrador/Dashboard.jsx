@@ -256,129 +256,222 @@ const Dashboard = () => {
         </Card>
       </div>
 
-      {/* Solicitudes por Estado */}
+      {/* Entradas por Estado */}
       <div className="dashboard-section">
-        <h4 className="section-title">Tickets por Estado</h4>
-        <Row className="g-3 mb-4">
-          <Col md={3}>
-            <Card className="stat-card stat-card-warning">
-              <Card.Body className="text-center">
-                <div className="stat-icon">⏳</div>
-                <h5 className="stat-label">Pendientes</h5>
-                <h2 className="stat-value">{estadisticas.porEstado.pendiente}</h2>
-              </Card.Body>
-            </Card>
-          </Col>
-          <Col md={3}>
-            <Card className="stat-card stat-card-info">
-              <Card.Body className="text-center">
-                <div className="stat-icon">⏸️</div>
-                <h5 className="stat-label">En Espera</h5>
-                <h2 className="stat-value">{estadisticas.porEstado.en_espera}</h2>
-              </Card.Body>
-            </Card>
-          </Col>
-          <Col md={3}>
-            <Card className="stat-card stat-card-primary">
-              <Card.Body className="text-center">
-                <div className="stat-icon">🔄</div>
-                <h5 className="stat-label">En Proceso</h5>
-                <h2 className="stat-value">{estadisticas.porEstado.en_proceso}</h2>
-              </Card.Body>
-            </Card>
-          </Col>
-          <Col md={3}>
-            <Card className="stat-card stat-card-success">
-              <Card.Body className="text-center">
-                <div className="stat-icon">✅</div>
-                <h5 className="stat-label">Finalizadas</h5>
-                <h2 className="stat-value">{estadisticas.porEstado.finalizada}</h2>
-              </Card.Body>
-            </Card>
-          </Col>
-        </Row>
+        <h4 className="section-title">📥 Entradas por Estado</h4>
+        <Card className="metrics-container">
+          <Card.Body>
+            <Row className="g-3">
+              <Col md={3} sm={6}>
+                <div className="metric-item metric-pendiente">
+                  <div className="metric-header">
+                    <span className="metric-icon">📋</span>
+                    <span className="metric-badge">Pendientes</span>
+                  </div>
+                  <div className="metric-body">
+                    <h2 className="metric-number">{estadisticas.porEstado.pendiente}</h2>
+                    <p className="metric-label">Tickets en espera de asignación</p>
+                  </div>
+                  <div className="metric-footer">
+                    <div className="metric-bar" style={{ width: `${estadisticas.total > 0 ? (estadisticas.porEstado.pendiente / estadisticas.total * 100) : 0}%`, background: '#95a5a6' }}></div>
+                  </div>
+                </div>
+              </Col>
+              <Col md={3} sm={6}>
+                <div className="metric-item metric-espera">
+                  <div className="metric-header">
+                    <span className="metric-icon">⏸️</span>
+                    <span className="metric-badge">En Espera</span>
+                  </div>
+                  <div className="metric-body">
+                    <h2 className="metric-number">{estadisticas.porEstado.en_espera}</h2>
+                    <p className="metric-label">Pausados temporalmente</p>
+                  </div>
+                  <div className="metric-footer">
+                    <div className="metric-bar" style={{ width: `${estadisticas.total > 0 ? (estadisticas.porEstado.en_espera / estadisticas.total * 100) : 0}%`, background: '#5dade2' }}></div>
+                  </div>
+                </div>
+              </Col>
+              <Col md={3} sm={6}>
+                <div className="metric-item metric-proceso">
+                  <div className="metric-header">
+                    <span className="metric-icon">⚙️</span>
+                    <span className="metric-badge">En Proceso</span>
+                  </div>
+                  <div className="metric-body">
+                    <h2 className="metric-number">{estadisticas.porEstado.en_proceso}</h2>
+                    <p className="metric-label">Tickets en desarrollo</p>
+                  </div>
+                  <div className="metric-footer">
+                    <div className="metric-bar" style={{ width: `${estadisticas.total > 0 ? (estadisticas.porEstado.en_proceso / estadisticas.total * 100) : 0}%`, background: '#1abc9c' }}></div>
+                  </div>
+                </div>
+              </Col>
+              <Col md={3} sm={6}>
+                <div className="metric-item metric-finalizada">
+                  <div className="metric-header">
+                    <span className="metric-icon">✓</span>
+                    <span className="metric-badge">Finalizadas</span>
+                  </div>
+                  <div className="metric-body">
+                    <h2 className="metric-number">{estadisticas.porEstado.finalizada}</h2>
+                    <p className="metric-label">Tickets completados</p>
+                  </div>
+                  <div className="metric-footer">
+                    <div className="metric-bar" style={{ width: `${estadisticas.total > 0 ? (estadisticas.porEstado.finalizada / estadisticas.total * 100) : 0}%`, background: '#27ae60' }}></div>
+                  </div>
+                </div>
+              </Col>
+            </Row>
+          </Card.Body>
+        </Card>
       </div>
 
-      {/* Solicitudes por Prioridad */}
+      {/* Entradas por Urgencia */}
       <div className="dashboard-section">
-        <h4 className="section-title">Tickets por Urgencia</h4>
-        <Row className="g-3 mb-4">
-          <Col md={3}>
-            <Card className="stat-card stat-card-success">
-              <Card.Body className="text-center">
-                <div className="stat-icon">🟢</div>
-                <h5 className="stat-label">Baja</h5>
-                <p className="stat-description">Sin impacto</p>
-                <h2 className="stat-value">{estadisticas.porPrioridad.baja}</h2>
-              </Card.Body>
-            </Card>
-          </Col>
-          <Col md={3}>
-            <Card className="stat-card stat-card-info">
-              <Card.Body className="text-center">
-                <div className="stat-icon">🟡</div>
-                <h5 className="stat-label">Media</h5>
-                <p className="stat-description">Impacto moderado</p>
-                <h2 className="stat-value">{estadisticas.porPrioridad.media}</h2>
-              </Card.Body>
-            </Card>
-          </Col>
-          <Col md={3}>
-            <Card className="stat-card stat-card-warning">
-              <Card.Body className="text-center">
-                <div className="stat-icon">🟠</div>
-                <h5 className="stat-label">Alta</h5>
-                <p className="stat-description">Afecta funcionalidad</p>
-                <h2 className="stat-value">{estadisticas.porPrioridad.alta}</h2>
-              </Card.Body>
-            </Card>
-          </Col>
-          <Col md={3}>
-            <Card className="stat-card stat-card-danger">
-              <Card.Body className="text-center">
-                <div className="stat-icon">🔴</div>
-                <h5 className="stat-label">Crítica</h5>
-                <p className="stat-description">Emergencia</p>
-                <h2 className="stat-value">{estadisticas.porPrioridad.critica}</h2>
-              </Card.Body>
-            </Card>
-          </Col>
-        </Row>
+        <h4 className="section-title">⚡ Entradas por Nivel de Urgencia</h4>
+        <Card className="metrics-container">
+          <Card.Body>
+            <Row className="g-3">
+              <Col md={3} sm={6}>
+                <div className="metric-item metric-urgencia-baja">
+                  <div className="metric-header">
+                    <span className="metric-icon priority-low">●</span>
+                    <span className="metric-badge">Baja</span>
+                  </div>
+                  <div className="metric-body">
+                    <h2 className="metric-number">{estadisticas.porPrioridad.baja}</h2>
+                    <p className="metric-label">Sin impacto operativo</p>
+                    <div className="priority-indicator low"></div>
+                  </div>
+                  <div className="metric-footer">
+                    <span className="metric-percentage">
+                      {estadisticas.total > 0 ? Math.round((estadisticas.porPrioridad.baja / estadisticas.total) * 100) : 0}%
+                    </span>
+                  </div>
+                </div>
+              </Col>
+              <Col md={3} sm={6}>
+                <div className="metric-item metric-urgencia-media">
+                  <div className="metric-header">
+                    <span className="metric-icon priority-medium">●</span>
+                    <span className="metric-badge">Media</span>
+                  </div>
+                  <div className="metric-body">
+                    <h2 className="metric-number">{estadisticas.porPrioridad.media}</h2>
+                    <p className="metric-label">Impacto moderado</p>
+                    <div className="priority-indicator medium"></div>
+                  </div>
+                  <div className="metric-footer">
+                    <span className="metric-percentage">
+                      {estadisticas.total > 0 ? Math.round((estadisticas.porPrioridad.media / estadisticas.total) * 100) : 0}%
+                    </span>
+                  </div>
+                </div>
+              </Col>
+              <Col md={3} sm={6}>
+                <div className="metric-item metric-urgencia-alta">
+                  <div className="metric-header">
+                    <span className="metric-icon priority-high">●</span>
+                    <span className="metric-badge">Alta</span>
+                  </div>
+                  <div className="metric-body">
+                    <h2 className="metric-number">{estadisticas.porPrioridad.alta}</h2>
+                    <p className="metric-label">Afecta funcionalidad</p>
+                    <div className="priority-indicator high"></div>
+                  </div>
+                  <div className="metric-footer">
+                    <span className="metric-percentage">
+                      {estadisticas.total > 0 ? Math.round((estadisticas.porPrioridad.alta / estadisticas.total) * 100) : 0}%
+                    </span>
+                  </div>
+                </div>
+              </Col>
+              <Col md={3} sm={6}>
+                <div className="metric-item metric-urgencia-critica">
+                  <div className="metric-header">
+                    <span className="metric-icon priority-critical">●</span>
+                    <span className="metric-badge">Crítica</span>
+                  </div>
+                  <div className="metric-body">
+                    <h2 className="metric-number">{estadisticas.porPrioridad.critica}</h2>
+                    <p className="metric-label">Emergencia - Requiere atención inmediata</p>
+                    <div className="priority-indicator critical"></div>
+                  </div>
+                  <div className="metric-footer">
+                    <span className="metric-percentage">
+                      {estadisticas.total > 0 ? Math.round((estadisticas.porPrioridad.critica / estadisticas.total) * 100) : 0}%
+                    </span>
+                  </div>
+                </div>
+              </Col>
+            </Row>
+          </Card.Body>
+        </Card>
       </div>
 
-      {/* Asignación de Solicitudes */}
+      {/* Asignación de Entradas */}
       <div className="dashboard-section">
-        <h4 className="section-title">Asignación de Tickets</h4>
-        <Row className="g-3">
-          <Col md={6}>
-            <Card className="stat-card stat-card-primary">
-              <Card.Body className="text-center">
-                <div className="stat-icon">👤</div>
-                <h5 className="stat-label">Asignadas</h5>
-                <h2 className="stat-value">{estadisticas.asignadas}</h2>
-                <p className="stat-percentage">
-                  {estadisticas.total > 0 
-                    ? Math.round((estadisticas.asignadas / estadisticas.total) * 100) 
-                    : 0}% del total
-                </p>
-              </Card.Body>
-            </Card>
-          </Col>
-          <Col md={6}>
-            <Card className="stat-card stat-card-secondary">
-              <Card.Body className="text-center">
-                <div className="stat-icon">❓</div>
-                <h5 className="stat-label">Sin Asignar</h5>
-                <h2 className="stat-value">{estadisticas.sinAsignar}</h2>
-                <p className="stat-percentage">
-                  {estadisticas.total > 0 
-                    ? Math.round((estadisticas.sinAsignar / estadisticas.total) * 100) 
-                    : 0}% del total
-                </p>
-              </Card.Body>
-            </Card>
-          </Col>
-        </Row>
+        <h4 className="section-title">👥 Distribución de Entradas</h4>
+        <Card className="metrics-container assignment-container">
+          <Card.Body>
+            <Row className="align-items-stretch">
+              <Col md={5}>
+                <div className="assignment-card assigned">
+                  <div className="assignment-icon">
+                    <span>✓</span>
+                  </div>
+                  <div className="assignment-details">
+                    <h3 className="assignment-title">Entradas Asignadas</h3>
+                    <h1 className="assignment-number">{estadisticas.asignadas}</h1>
+                    <p className="assignment-description">Tickets con desarrollador asignado</p>
+                    <div className="assignment-percentage">
+                      <div className="percentage-bar">
+                        <div 
+                          className="percentage-fill assigned-fill" 
+                          style={{ width: `${estadisticas.total > 0 ? Math.round((estadisticas.asignadas / estadisticas.total) * 100) : 0}%` }}
+                        ></div>
+                      </div>
+                      <span className="percentage-text">
+                        {estadisticas.total > 0 ? Math.round((estadisticas.asignadas / estadisticas.total) * 100) : 0}% del total
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </Col>
+              <Col md={2} className="d-flex align-items-center justify-content-center">
+                <div className="assignment-divider">
+                  <div className="divider-line"></div>
+                  <span className="divider-icon">⚖️</span>
+                  <div className="divider-line"></div>
+                </div>
+              </Col>
+              <Col md={5}>
+                <div className="assignment-card unassigned">
+                  <div className="assignment-icon">
+                    <span>!</span>
+                  </div>
+                  <div className="assignment-details">
+                    <h3 className="assignment-title">Entradas Sin Asignar</h3>
+                    <h1 className="assignment-number">{estadisticas.sinAsignar}</h1>
+                    <p className="assignment-description">Tickets pendientes de asignación</p>
+                    <div className="assignment-percentage">
+                      <div className="percentage-bar">
+                        <div 
+                          className="percentage-fill unassigned-fill" 
+                          style={{ width: `${estadisticas.total > 0 ? Math.round((estadisticas.sinAsignar / estadisticas.total) * 100) : 0}%` }}
+                        ></div>
+                      </div>
+                      <span className="percentage-text">
+                        {estadisticas.total > 0 ? Math.round((estadisticas.sinAsignar / estadisticas.total) * 100) : 0}% del total
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </Col>
+            </Row>
+          </Card.Body>
+        </Card>
       </div>
     </div>
   )

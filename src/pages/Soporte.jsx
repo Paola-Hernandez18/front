@@ -28,7 +28,7 @@ const Soporte = () => {
   return (
     <div className="soporte-container">
       <button className="btn-cerrar-sesion" onClick={cerrarSesion}>
-        <span className="logout-icon">🚪</span>
+        <span className="logout-icon">⏻</span>
         Cerrar Sesión
       </button>
 

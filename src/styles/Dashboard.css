@@ -208,6 +208,258 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
+/* Estilos para Metrics Cards Profesionales */
+.metrics-container {
+  border: 1px solid #dfe6e9;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(44, 62, 80, 0.08);
+  background: white;
+  margin-bottom: 30px;
+}
+
+.metric-item {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  border: 2px solid #ecf0f1;
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.metric-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.metric-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #ecf0f1;
+}
+
+.metric-icon {
+  font-size: 1.8rem;
+}
+
+.metric-badge {
+  background: #34495e;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metric-body {
+  flex-grow: 1;
+  text-align: center;
+  padding: 15px 0;
+}
+
+.metric-number {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 10px 0;
+  line-height: 1;
+}
+
+.metric-label {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+  margin: 10px 0 0 0;
+}
+
+.metric-footer {
+  margin-top: 15px;
+}
+
+.metric-bar {
+  height: 6px;
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+.metric-percentage {
+  display: inline-block;
+  background: #ecf0f1;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 0.9rem;
+}
+
+/* Indicadores de prioridad */
+.priority-indicator {
+  height: 4px;
+  width: 60px;
+  margin: 10px auto;
+  border-radius: 2px;
+}
+
+.priority-indicator.low { background: linear-gradient(90deg, #7f8c8d, #95a5a6); }
+.priority-indicator.medium { background: linear-gradient(90deg, #3498db, #5dade2); }
+.priority-indicator.high { background: linear-gradient(90deg, #e67e22, #f39c12); }
+.priority-indicator.critical { background: linear-gradient(90deg, #c0392b, #e74c3c); }
+
+.priority-low { color: #7f8c8d; }
+.priority-medium { color: #3498db; }
+.priority-high { color: #e67e22; }
+.priority-critical { color: #e74c3c; }
+
+/* Estilos de Asignación */
+.assignment-container {
+  margin-bottom: 30px;
+}
+
+.assignment-card {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  border: 2px solid #ecf0f1;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.assignment-card.assigned {
+  border-left: 5px solid #16a085;
+}
+
+.assignment-card.unassigned {
+  border-left: 5px solid #bdc3c7;
+}
+
+.assignment-card:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  transform: translateY(-3px);
+}
+
+.assignment-icon {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: bold;
+  opacity: 0.15;
+}
+
+.assignment-card.assigned .assignment-icon {
+  background: #16a085;
+  color: white;
+}
+
+.assignment-card.unassigned .assignment-icon {
+  background: #bdc3c7;
+  color: white;
+}
+
+.assignment-details {
+  position: relative;
+  z-index: 1;
+}
+
+.assignment-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #7f8c8d;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.assignment-number {
+  font-size: 4rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 15px 0;
+  line-height: 1;
+}
+
+.assignment-description {
+  font-size: 0.95rem;
+  color: #95a5a6;
+  margin-bottom: 20px;
+}
+
+.assignment-percentage {
+  margin-top: 20px;
+}
+
+.percentage-bar {
+  height: 8px;
+  background: #ecf0f1;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.percentage-fill {
+  height: 100%;
+  transition: width 0.8s ease;
+  border-radius: 4px;
+}
+
+.assigned-fill {
+  background: linear-gradient(90deg, #16a085, #1abc9c);
+}
+
+.unassigned-fill {
+  background: linear-gradient(90deg, #95a5a6, #bdc3c7);
+}
+
+.percentage-text {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+  font-weight: 600;
+}
+
+.assignment-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.divider-line {
+  width: 2px;
+  flex: 1;
+  background: linear-gradient(180deg, transparent, #bdc3c7, transparent);
+}
+
+.divider-icon {
+  font-size: 2rem;
+  padding: 15px 0;
+  color: #95a5a6;
+}
+
+/* Colores específicos por tipo de métrica */
+.metric-pendiente { border-left: 4px solid #95a5a6; }
+.metric-espera { border-left: 4px solid #5dade2; }
+.metric-proceso { border-left: 4px solid #1abc9c; }
+.metric-finalizada { border-left: 4px solid #27ae60; }
+
+.metric-urgencia-baja { border-left: 4px solid #7f8c8d; }
+.metric-urgencia-media { border-left: 4px solid #3498db; }
+.metric-urgencia-alta { border-left: 4px solid #e67e22; }
+.metric-urgencia-critica { border-left: 4px solid #e74c3c; }
+
 /* Responsive */
 @media (max-width: 768px) {
   .dashboard-header h2 {
@@ -236,5 +488,21 @@
 
   .controles-grafica .col-md-6 {
     margin-bottom: 15px;
+  }
+
+  .metric-number {
+    font-size: 2.5rem;
+  }
+
+  .assignment-number {
+    font-size: 3rem;
+  }
+
+  .assignment-divider {
+    margin: 20px 0;
+  }
+
+  .divider-line {
+    display: none;
   }
 }

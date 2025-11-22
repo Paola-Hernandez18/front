@@ -84,7 +84,7 @@ const Init = () => {
   return (
     <div className="init-container">
       <button className="btn-cerrar-sesion" onClick={cerrarSesion}>
-        <span className="logout-icon">🚪</span>
+        <span className="logout-icon">⏻</span>
         Cerrar Sesión
       </button>
 
